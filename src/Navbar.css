@@ -1,0 +1,781 @@
+.staggered-menu-wrapper {
+  position: relative;
+  width: 100%;
+  height: auto;
+  z-index: 40;
+  /* Align menu with site palette */
+  --sm-bg: #290307;            /* deep maroon background (hero) */
+  --sm-text: #e9e9ef;          /* light text for contrast */
+  --sm-muted: #cfd3e6;         /* muted copy color */
+  --sm-accent: #f6a33f;        /* red accent (footer/theme) */
+}
+
+/* Remove full-screen fixed wrapper to avoid blocking scroll */
+.staggered-menu-wrapper.fixed-wrapper {
+  position: relative;
+  width: 100%;
+  height: auto;
+  z-index: 40;
+  overflow: visible;
+}
+
+.staggered-menu-header {
+  position: fixed; /* keep visible while scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* keep logo left, toggle right */
+  gap: 1rem;
+  padding: 2em;
+  background: transparent;
+  pointer-events: none;
+  z-index: 60; /* above overlay */
+}
+
+.staggered-menu-header > *,
+.staggered-menu-panel,
+.sm-toggle,
+.sm-logo {
+  pointer-events: auto;
+}
+
+.sm-logo {
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+.sm-logo-img {
+  display: block;
+  height: 90px;
+  width: auto;
+  object-fit: contain;
+  margin-left: 6px;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.45));
+}
+
+/* Stack to show separator line and PIXO logo under main logo */
+.sm-logo-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.sm-logo-separator { display: none; width: 40px; height: 1px; background: var(--sm-accent, #fcc54f); opacity: 1; border-radius: 2px; }
+.sm-pixo-logo { display: block; height: 70px; width: auto; object-fit: contain; position: fixed; right: 16px; bottom: 16px; left: auto; top: auto; z-index: 60; }
+
+.sm-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--sm-text, #e9e9ef);
+  font-weight: 500;
+  line-height: 1;
+  overflow: visible;
+}
+
+.sm-toggle:focus-visible {
+  outline: 2px solid #ffffffaa;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.sm-line:last-of-type {
+  margin-top: 6px;
+}
+
+.sm-toggle-textWrap {
+  position: relative;
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  white-space: nowrap;
+  width: var(--sm-toggle-width, auto);
+  min-width: var(--sm-toggle-width, auto);
+}
+
+.sm-toggle-textInner {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.sm-toggle-line {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+.sm-icon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.sm-panel-itemWrap {
+  position: relative;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.sm-icon-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+.sm-line {
+  display: none !important;
+}
+
+.staggered-menu-panel {
+  position: fixed; /* pin panel to viewport */
+  top: 0;
+  right: 0;
+  width: clamp(260px, 38vw, 420px);
+  height: 100vh;
+  background: var(--sm-bg, #0b1020);
+  color: var(--sm-text, #e9e9ef);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  padding: 6em 2em 2em 2em;
+  overflow-y: auto;
+  z-index: 55;
+}
+
+[data-position='left'] .staggered-menu-panel {
+  right: auto;
+  left: 0;
+}
+
+.sm-prelayers {
+  position: fixed; /* align with panel */
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: clamp(260px, 38vw, 420px);
+  pointer-events: none;
+  z-index: 50;
+}
+
+[data-position='left'] .sm-prelayers {
+  right: auto;
+  left: 0;
+}
+
+.sm-prelayer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  transform: translateX(0);
+}
+
+.sm-panel-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sm-socials {
+  margin-top: auto;
+  padding-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* keep title + row centered */
+  gap: 0.5rem;
+}
+
+.sm-socials-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--sm-accent, #fbb036);
+}
+
+.sm-socials-list {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;      /* prevent wrapping to next line */
+  gap: 1rem !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow-x: auto;                  /* allow horizontal scroll if viewport too small */
+  -webkit-overflow-scrolling: touch;
+  padding: 0 0.25rem;
+  margin: 0;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.sm-socials-list .sm-socials-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 6px 10px !important;
+  min-width: 44px;
+  height: 44px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* hide scrollbar on WebKit while keeping scrollable area */
+.sm-socials-list::-webkit-scrollbar { height: 6px; }
+.sm-socials-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 4px; }
+
+/* On very small screens keep single row but slightly reduce gaps */
+@media (max-width: 480px) {
+  .sm-socials-list { gap: 0.6rem !important; }
+  .sm-socials-list .sm-socials-link { padding: 6px 8px !important; min-width: 40px; height: 40px; }
+}
+
+.sm-panel-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sm-text, #e9e9ef);
+  text-transform: uppercase;
+}
+
+.sm-panel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sm-panel-item {
+  position: relative;
+  color: var(--sm-text, #e9e9ef);
+  font-weight: 600;
+  font-size: 1.8rem;
+  cursor: pointer;
+  line-height: 1;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  transition:
+    background 0.25s,
+    color 0.25s;
+  display: inline-block;
+  text-decoration: none;
+  padding-right: 1.4em;
+}
+
+.staggered-menu-panel .sm-socials-list .sm-socials-link {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.staggered-menu-panel .sm-socials-list:hover .sm-socials-link:not(:hover) {
+  opacity: 0.35;
+}
+
+.staggered-menu-panel .sm-socials-list:focus-within .sm-socials-link:not(:focus-visible) {
+  opacity: 0.35;
+}
+
+.staggered-menu-panel .sm-socials-list .sm-socials-link:hover,
+.staggered-menu-panel .sm-socials-list .sm-socials-link:focus-visible {
+  opacity: 1;
+}
+
+.sm-panel-itemContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sm-panel-itemLabel {
+  display: inline-block;
+  will-change: transform;
+  transform-origin: 50% 100%;
+}
+
+.sm-panel-itemDescription {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--sm-muted, #cfd3e6);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  line-height: 1.4;
+  max-width: 300px;
+}
+
+.sm-panel-item:hover {
+  color: var(--sm-accent, #f7c798);
+}
+
+.sm-panel-item:hover .sm-panel-itemDescription {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sm-panel-item:hover .sm-panel-itemLabel {
+  transform: translateY(-5px);
+  transition: transform 0.3s ease;
+}
+
+/* Uniform sizes: removed item-specific font-size override */
+
+/* Preview Styles */
+.sm-panel-itemPreview {
+  position: absolute;
+  left: -320px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.sm-panel-item:hover .sm-panel-itemPreview {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sm-preview-container {
+  width: 280px;
+  height: 180px;
+  background: var(--sm-bg, #0b1020);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  position: relative;
+}
+
+.sm-preview-screen {
+  width: 100%;
+  height: 100%;
+  background: var(--sm-bg, #0b1020);
+  position: relative;
+  overflow: hidden;
+}
+
+.sm-preview-content {
+  padding: 15px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.sm-preview-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sm-text, #e9e9ef);
+  margin-bottom: 8px;
+  font-family: 'Against', cursive;
+}
+
+.sm-preview-subtitle {
+  font-size: 10px;
+  color: var(--sm-muted, #cfd3e6);
+  margin-bottom: 10px;
+}
+
+.sm-preview-scroll {
+  font-size: 8px;
+  color: var(--sm-muted, #cfd3e6);
+  white-space: nowrap;
+  overflow: hidden;
+  animation: scroll-text 3s linear infinite;
+}
+
+@keyframes scroll-text {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.sm-preview-text {
+  font-size: 10px;
+  color: var(--sm-muted, #cfd3e6);
+  line-height: 1.4;
+}
+
+.sm-preview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  width: 100%;
+}
+
+.sm-preview-img {
+  width: 100%;
+  height: 30px;
+  background: linear-gradient(45deg, #e0e0e0, #f0f0f0);
+  border-radius: 4px;
+}
+
+.sm-preview-avatars, .sm-preview-logos {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.sm-preview-avatar {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #f8a14b, #ffb277);
+}
+
+.sm-preview-logo {
+  width: 30px;
+  height: 20px;
+  background: linear-gradient(45deg, #4ecdc4, #fdcb57);
+  border-radius: 3px;
+}
+
+.sm-panel-list[data-numbering] {
+  counter-reset: smItem;
+}
+
+/* Prevent number overlap on right-aligned items */
+.sm-panel-list[data-numbering] .sm-panel-item { padding-right: 3.6em; }
+.sm-panel-list[data-numbering] .sm-panel-item::after {
+  counter-increment: smItem;
+  content: counter(smItem, decimal-leading-zero);
+  position: absolute;
+  top: 0.1em;
+  right: 0.8em;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--sm-accent, #f7c798);
+  letter-spacing: 0;
+  pointer-events: none;
+  user-select: none;
+  opacity: var(--sm-num-opacity, 0);
+}
+
+@media (max-width: 1200px) {
+  .staggered-menu-header {
+    padding: 1.5em;
+  }
+  
+  .staggered-menu-panel {
+    width: clamp(280px, 45vw, 450px);
+  }
+  
+  .sm-panel-item {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .staggered-menu-panel {
+    width: 100%;
+    left: 0;
+    right: 0;
+    padding: 5em 1.5em 2em 1.5em;
+  }
+
+  /* Keep logo original colors on mobile; avoid forced inversion */
+  .staggered-menu-wrapper[data-open] .sm-logo-img { filter: none; }
+  
+  .sm-prelayers {
+    width: 100%;
+    left: 0;
+    right: 0;
+  }
+  
+  .sm-panel-item {
+    font-size: 1.8rem;
+    padding-right: 2em;
+  }
+  
+  .sm-panel-itemPreview {
+    display: none; /* Hide previews on tablets */
+  }
+}
+
+@media (max-width: 768px) {
+  .staggered-menu-header {
+    padding: 1.2em;
+  }
+  
+  .sm-logo-img {
+    height: 52px;
+  }
+  
+  .sm-pixo-logo {
+    height: 36px;
+    right: 12px;
+    bottom: 12px;
+  }
+  
+  .sm-toggle {
+    font-size: 0.9rem;
+  }
+  
+  .sm-panel-item {
+    font-size: 2rem;
+    line-height: 1.1;
+    margin-bottom: 0.3rem;
+  }
+  
+  .sm-panel-list {
+    gap: 0.8rem;
+  }
+  
+  .sm-socials {
+    padding-top: 1.5rem;
+  }
+  
+  .sm-socials-list {
+    gap: 1.5rem;
+  }
+  
+  .sm-socials-link {
+    font-size: 1.1rem;
+    padding: 8px 4px;
+    min-height: 44px; /* Better touch target */
+    display: flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .staggered-menu-panel {
+    width: 100%;
+    left: 0;
+    right: 0;
+    padding: 4.5em 1.2em 1.5em 1.2em;
+  }
+
+  /* Keep logo original colors on small phones too */
+  .staggered-menu-wrapper[data-open] .sm-logo-img { filter: none; }
+  
+  .staggered-menu-header {
+    padding: 1em;
+  }
+  
+  .sm-logo_img_fix { /* noop selector to keep patch context unique */ }
+  .sm-logo-img {
+    height: 58px;
+  }
+  
+  .sm-pixo-logo {
+    height: 42px;
+    right: 10px;
+    bottom: 10px;
+  }
+  
+  .sm-panel-item {
+    font-size: 2.2rem;
+    line-height: 1.05;
+    margin-bottom: 0.4rem;
+    padding-right: 1.5em;
+  }
+  
+  .sm-panel-list {
+    gap: 1rem;
+  }
+  
+  .sm-panel-list[data-numbering] .sm-panel-item::after {
+    font-size: 16px;
+    right: 0.5em;
+  }
+  
+  .sm-socials-list {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+  
+  .sm-socials-link {
+    font-size: 1.2rem;
+    padding: 12px 8px;
+    min-height: 48px;
+    min-width: 120px;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .staggered-menu-header {
+    padding: 0.8em;
+  }
+  
+  .sm-logo-img {
+    height: 56px;
+  }
+  
+  .sm-pixo-logo {
+    height: 41px;
+    right: 8px;
+    bottom: 8px;
+  }
+  
+  .sm-toggle {
+    font-size: 0.85rem;
+  }
+  
+  .sm-icon {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+  }
+  
+  .staggered-menu-panel {
+    padding: 4em 1em 1.2em 1em;
+  }
+  
+  .sm-panel-item {
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  
+  .sm-panel-list {
+    gap: 1.2rem;
+  }
+  
+  .sm-socials-link {
+    font-size: 1.1rem;
+    min-width: 100px;
+  }
+}
+
+/* Landscape orientation adjustments for mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+  .staggered-menu-panel {
+    padding: 3em 1.2em 1em 1.2em;
+    overflow-y: auto;
+  }
+  
+  .sm-panel-item {
+    font-size: 1.6rem;
+    margin-bottom: 0.2rem;
+  }
+  
+  .sm-panel-list {
+    gap: 0.6rem;
+  }
+  
+  .sm-socials {
+    padding-top: 1rem;
+  }
+  
+  .sm-socials-list {
+    flex-direction: row;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  .sm-socials-link {
+    font-size: 0.95rem;
+    min-height: 36px;
+    min-width: 80px;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .sm-logo-img,
+  .sm-pixo-logo {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .sm-toggle,
+  .sm-panel-item,
+  .sm-socials-link {
+    transition: none;
+  }
+  
+  .sm-preview-scroll {
+    animation: none;
+  }
+}
+
+/* Right-align main menu items in panel */
+ .sm-panel-list { align-items: flex-end; }
+ .sm-panel-itemContent { align-items: flex-end; text-align: right; }
+ .sm-panel-itemLabel, .sm-panel-itemDescription { text-align: right; }
+ 
+ /* Center-align socials section */
+ .sm-socials { align-items: center; }
+ .sm-socials-title { text-align: center; }
+ .sm-socials-list { justify-content: center; }
+
+/* Override: make menu text and the "+" / icon color #F6A33F */
+:root { --menu-plus-color: #F6A33F; }
+
+.sm-toggle {
+  color: var(--menu-plus-color) !important;
+}
+
+/* Ensure any textual lines inside the toggle (the "Menu" / "+" lines) inherit the color */
+.sm-toggle .sm-toggle-textInner,
+.sm-toggle .sm-toggle-line,
+.sm-toggle .sm-toggle-textWrap,
+.sm-toggle .sm-icon {
+  color: var(--menu-plus-color) !important;
+}
+
+/* Icon bar (the small line used for + / toggle) */
+.sm-icon-line {
+  background: var(--menu-plus-color) !important;
+}
+
+/* If the toggle uses an inline SVG, force its strokes/fills to the same color */
+.staggered-menu-header svg path,
+.staggered-menu-header svg line,
+.staggered-menu-header svg polyline,
+.staggered-menu-header svg polygon,
+.staggered-menu-header svg circle {
+  stroke: var(--menu-plus-color) !important;
+  fill: var(--menu-plus-color) !important;
+}
+
+/* social links hover/focus color */
+.staggered-menu-panel .sm-socials-list .sm-socials-link:hover,
+.staggered-menu-panel .sm-socials-list .sm-socials-link:focus-visible,
+.sm-socials-list .sm-socials-link:hover,
+.sm-socials-list .sm-socials-link:focus-visible {
+  color: #F6A33F !important;
+  opacity: 1 !important;
+}
+
+/* ensure SVG/icons inside links follow the text color */
+.staggered-menu-panel .sm-socials-list .sm-socials-link:hover svg,
+.staggered-menu-panel .sm-socials-list .sm-socials-link:focus-visible svg,
+.sm-socials-list .sm-socials-link:hover svg,
+.sm-socials-list .sm-socials-link:focus-visible svg {
+  fill: #F6A33F !important;
+  stroke: #F6A33F !important;
+}
+
+/* fallback for icon fonts or <i> tags */
+.staggered-menu-panel .sm-socials-list .sm-socials-link:hover i,
+.staggered-menu-panel .sm-socials-list .sm-socials-link:focus-visible i,
+.sm-socials-list .sm-socials-link:hover i,
+.sm-socials-list .sm-socials-link:focus-visible i {
+  color: #F6A33F !important;
+}

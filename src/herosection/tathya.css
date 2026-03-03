@@ -1,0 +1,225 @@
+/* Featured event banners */
+.event-banners {
+  display: grid;
+  gap: 22px;
+  padding: 0 24px 24px; /* match campus star card side padding */
+  width: 100%;
+  max-width: none; /* allow full width like campus star grid */
+  margin: -80px auto 0; /* tighten space from section above */
+  justify-items: center; /* center banner within padded container */
+  align-items: center;
+}
+
+.banner {
+  position: relative;
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 21 / 5; /* wider ratio -> shorter height at same width */
+  max-height: 240px;
+  width: 100%;
+}
+
+.event-banners__poster {
+  width: 100%;
+  padding: 0 24px 0; /* align with container side padding */
+  display: flex;
+  justify-content: center;
+}
+
+.event-banners__poster img {
+  display: block;
+  width: 100%;
+  max-width: 600px; /* smaller default size */
+  height: auto;
+  border-radius: 12px;
+}
+
+@media (min-width: 1600px) {
+  .event-banners__poster img { max-width: 480px; }
+}
+
+@media (max-width: 768px) {
+  .event-banners__poster img { max-width: 100%; }
+}
+
+@media (min-width: 1280px) and (max-width: 1599px) {
+  .event-banners__poster img { max-width: 520px; }
+}
+
+/* Mobile spacing */
+@media (max-width: 640px) {
+  .event-banners {
+    gap: 16px;
+    padding: 0 16px 16px;
+    margin: 8px auto 0; /* give breathing room above on small screens */
+  }
+  .event-banners__poster { padding: 0 16px 0; }
+  .banner-bottom {
+    bottom: clamp(24px, 5vw, 36px);
+  }
+}
+
+.banner-media {
+  position: absolute;
+  inset: 0;
+}
+
+.banner-media img,
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.03);
+}
+
+/* Bias crop to keep face visible for banner 2 (Star Night) */
+.banner-img--face {
+  object-position: center 22%;
+}
+
+@media (max-width: 768px) {
+  .banner-img--face { object-position: center 28%; }
+}
+
+.banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.25) 40%, rgba(0,0,0,0.55) 100%);
+}
+
+.banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+  pointer-events: none;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  min-height: 140px; /* keep content compact */
+  padding: clamp(8px, 1.6vw, 16px) clamp(20px, 3.6vw, 36px);
+  color: #fff;
+}
+
+.banner-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kicker {
+  letter-spacing: 0.35em;
+  font-size: clamp(10px, 1.1vw, 13px);
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.banner-title {
+  font-family: 'ChettaVissto', sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 0.95;
+  font-size: clamp(28px, 6vw, 64px); /* aligned to campus star card scale */
+  margin: clamp(8px, 1.2vw, 14px) 0;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.6);
+}
+
+.banner-subtitle {
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  font-size: clamp(10px, 1vw, 13px);
+  opacity: 0.95;
+}
+
+.banner-bottom {
+  position: absolute;
+  right: clamp(16px, 4vw, 40px);
+  bottom: clamp(12px, 2.4vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.tagline {
+  letter-spacing: 0.25em;
+  font-size: clamp(10px, 1.1vw, 14px);
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.arrow {
+  font-size: clamp(18px, 2.4vw, 36px);
+}
+
+.banner:hover .banner-media img {
+  transform: scale(1.08);
+  transition: transform 400ms ease;
+}
+
+/* Gaming-specific accents */
+.banner--krafton .banner-scrim {
+  background: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0.7) 100%);
+}
+
+.gaming-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hud-rungs {
+  position: absolute;
+  right: clamp(12px, 2.6vw, 24px);
+  bottom: clamp(12px, 2.6vw, 24px);
+  width: clamp(40px, 5vw, 86px);
+  height: clamp(36px, 4.6vw, 72px);
+  background: repeating-linear-gradient(
+    to top,
+    rgba(255,255,255,0.5),
+    rgba(255,255,255,0.5) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+  opacity: 0.8;
+  filter: drop-shadow(0 0 8px rgba(255,255,255,0.25));
+}
+
+.hud-chevrons {
+  position: absolute;
+  right: clamp(12px, 2.6vw, 24px);
+  top: clamp(12px, 2.6vw, 24px);
+  width: clamp(40px, 6vw, 100px);
+  height: clamp(10px, 1.4vw, 14px);
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(255,255,255,0.65),
+    rgba(255,255,255,0.65) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .banner { aspect-ratio: 16 / 7; max-height: none; }
+  .banner-content { height: auto; min-height: clamp(120px, 44vw, 260px); }
+  .banner-bottom { 
+    justify-content: space-between; 
+    bottom: clamp(36px, 4vw, 32px);
+  }
+}
+
+@media (min-width: 1440px) {
+  .event-banners {
+    width: 71%;
+    max-width: none;
+  }
+}
+
+

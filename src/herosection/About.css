@@ -1,0 +1,147 @@
+@font-face {
+  font-family: "Avant Garde Book BT";
+  font-style: normal;
+  font-weight: normal;
+  src: url("../public/fonts/AVGARDD_2.woff") format("woff");
+}
+
+/* Reference-style About section (bold typography + right paragraph) */
+.ref-about {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box; /* ensure padding doesn't add overflow */
+  margin: 0;
+  padding: 28px 40px; /* reduce top padding to move headline up */
+  background: #280303; /* warm beige like the reference */
+  color: #f7c798;
+}
+
+.ref-about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 12px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.ref-about__left { display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-start; }
+.ref-about__group { display: inline-block; }
+.ref-about__group--top { margin-left: 6vw; }
+.ref-about__row--driven { justify-content: flex-end; }
+.ref-about__group--indent { margin-left: 14vw; }
+.ref-about__row { display: flex; flex-wrap: nowrap; gap: 0.4rem; align-items: baseline; white-space: nowrap; }
+
+.ref-about__word {
+  font-family: Inter, system-ui, Arial, sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  font-size: clamp(22px, 6vw, 104px);
+}
+.ref-about__word--block { display: block; }
+.ref-about__word--accent { color: #f79329; }
+
+.ref-about__right { display: flex; justify-content: flex-start; }
+.ref-about__para {
+  color: #f78f4e;
+  padding: 16px;
+  border-radius: 6px;
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 1.2;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  margin-left: 40px; /* push paragraph to the right so it doesn't overlap */
+  max-width: 520px; /* keep a readable line length */
+  text-align: left; /* ensure every line is left-aligned */
+}
+
+/* Responsive tweaks */
+@media (max-width: 992px) {
+  .ref-about__grid { grid-template-columns: 1fr; }
+  .ref-about__para { margin-top: 16px; margin-left: 0; max-width: 100%; }
+  .ref-about__group--top { margin-left: 6vw; }
+  .ref-about__group--indent { margin-left: 7.5vw; }
+}
+
+/* Animation keyframes */
+@keyframes refSlideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes refSlideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Initial hidden state for elements that will animate */
+.ref-about__group--top,
+.ref-about__para {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+.ref-about__para {
+  transform: translateX(100%);
+}
+
+/* Animation utility classes */
+.ref-animate-left {
+  animation: refSlideInLeft 0.8s ease-out forwards;
+  animation-delay: 0.2s;
+  will-change: transform, opacity;
+}
+
+.ref-animate-right {
+  animation: refSlideInRight 0.8s ease-out forwards;
+  animation-delay: 0.4s;
+  will-change: transform, opacity;
+}
+
+/* Mobile sizing for About cards */
+@media (max-width: 640px) {
+  /* Uniform left/right spacing for the whole section */
+  .ref-about { padding-left: 16px !important; padding-right: 16px !important; }
+  .ref-about__grid { padding-left: 0 !important; padding-right: 0 !important; }
+  /* Make the card grid stack and add spacing */
+  .ref-about .grid.grid-cols-2 {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* Enlarge cards for better visibility on phones */
+  .aboutus-card-wrapper {
+    height: 360px !important;
+    width: 100% !important; /* allow cards to use full row width */
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .aboutus-card-wrapper img {
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  /* Remove extra left offsets from headline groups on mobile */
+  .ref-about__group--top,
+  .ref-about__group--indent { margin-left: 0 !important; }
+}

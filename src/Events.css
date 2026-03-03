@@ -1,0 +1,797 @@
+.events-page {
+  position: relative;
+  min-height: 100vh;
+  background: url('/bgevent.png') center / cover no-repeat fixed;
+  background-attachment: fixed;
+  
+}
+
+/* Light overlay to improve text contrast */
+.events-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Additional ambient glow effect */
+.events-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 215, 0, 0.05) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Ensure page content renders above the overlay */
+.events-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.events-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem 3rem;
+  text-align: center;
+}
+
+.events-title {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: white;
+  font-family: 'ChettaVissto', sans-serif;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Timeline styles */
+.events-timeline {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+}
+
+/* Timeline vertical line */
+.events-timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 92px; /* Start at the first diamond position: 32px padding + 60px to center */
+  bottom: 0;
+  width: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 3rem;
+  width: calc(50% - 60px); /* ensure constant gap to center line */
+  aspect-ratio: 1/1;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Alternating left-right pattern */
+.timeline-item:nth-child(odd) {
+  margin-left: auto;
+}
+
+/* Timeline dots */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  border-radius: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8), 0 0 12px rgba(255, 215, 0, 0.6);
+  animation: dotPulse 3s ease-in-out infinite;
+}
+
+/* Position dots on alternating sides */
+.timeline-item:nth-child(odd)::before {
+  left: -69px; /* center diamond middle on the vertical line */
+}
+
+.timeline-item:nth-child(even)::before {
+  right: -69px; /* center diamond middle on the vertical line */
+}
+
+/* Connecting lines to the main timeline */
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  width: 60px; /* extend connector to reach diamond at center */
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  top: 50%;
+}
+
+/* Position connecting lines on alternating sides */
+.timeline-item:nth-child(odd)::after {
+  left: -60px; /* reach the center line (gap = 60px) */
+}
+
+.timeline-item:nth-child(even)::after {
+  right: -60px; /* reach the center line (gap = 60px) */
+  left: auto;
+}
+
+.timeline-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.event-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.event-card:hover {
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.event-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* === Black overlay on event images === */
+.event-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3); /* Adjust opacity as needed */
+  transition: background 0.3s ease;
+  z-index: 1;
+}
+
+
+.event-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+
+
+.event-category {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  backdrop-filter: blur(4px);
+  z-index: 2;
+}
+
+.event-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 25px;
+  background: linear-gradient(to top, 
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.85) 30%,
+    rgba(0, 0, 0, 0.6) 60%,
+    rgba(0, 0, 0, 0.2) 80%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  color: white;
+  z-index: 1;
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+  text-align: right;
+}
+
+
+
+.event-title {
+  font-family: 'ChettaVissto', sans-serif;
+  font-size: 2rem;
+  color: #fff;
+  margin-bottom: 12px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  text-align: right;
+}
+
+.event-details {
+  margin-bottom: 15px;
+  text-align: right;
+}
+
+.event-datetime {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  color: #ffd700;
+  font-size: 1rem;
+  margin-bottom: 8px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  gap: 15px;
+}
+
+.event-venue {
+  color: #fff;
+  font-size: 0.95rem;
+  font-style: italic;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  opacity: 0.9;
+  text-align: right;
+}
+
+.event-description {
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-top: 12px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  opacity: 0.95;
+  max-height: 4.8em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  text-align: right;
+  direction: ltr;
+}
+
+/* Enhanced Responsive adjustments */
+@media (max-width: 1400px) {
+  .events-timeline {
+    max-width: 700px;
+    padding: 1.5rem;
+  }
+  
+  .events-title {
+    font-size: 3.5rem;
+  }
+  
+  .timeline-item {
+    width: 48%;
+  }
+}
+
+@media (max-width: 1200px) {
+  .events-hero {
+    padding: 5rem 1.5rem 2.5rem;
+  }
+  
+  .events-title {
+    font-size: 3.2rem;
+  }
+  
+  .events-timeline {
+    max-width: 600px;
+    padding: 1.25rem;
+  }
+  
+  .timeline-item {
+    width: 50%;
+    margin-bottom: 2.5rem;
+  }
+  
+  .timeline-event-name {
+    font-size: 1.6rem;
+  }
+  
+  .timeline-date {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .events-hero {
+    padding: 4.5rem 1.25rem 2rem;
+  }
+  
+  .events-title {
+    font-size: 2.8rem;
+  }
+  
+  .events-timeline {
+    max-width: 500px;
+    padding: 1rem;
+  }
+  
+  .timeline-item {
+    width: 52%;
+    margin-bottom: 2rem;
+  }
+  
+  .event-card {
+    height: 350px;
+  }
+  
+  .event-title {
+    font-size: 1.75rem;
+  }
+  
+  .event-description {
+    font-size: 0.95rem;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}
+
+/* Align cards and diamonds perfectly for medium-large screens */
+@media (min-width: 1024px) and (max-width: 1440px) {
+  .events-timeline { max-width: 960px; }
+  /* Keep a consistent gap from the center line so connectors and diamonds meet exactly */
+  .timeline-item { width: calc(50% - 70px); }
+  .timeline-item::after { width: 70px; }
+  .timeline-item:nth-child(odd)::after { left: -70px; }
+  .timeline-item:nth-child(even)::after { right: -70px; left: auto; }
+  /* Diamond center sits on the line: gap + half diamond (9px) */
+  .timeline-item:nth-child(odd)::before { left: -79px; }
+  .timeline-item:nth-child(even)::before { right: -79px; }
+}
+
+@media (max-width: 992px) {
+  .events-timeline::before {
+    left: 30px;
+    width: 3px;
+  }
+  
+  .timeline-item {
+    width: calc(100% - 100px);
+    margin-left: 70px !important;
+    margin-right: 0 !important;
+  }
+  
+  .timeline-item::before {
+    /* line at 30px, item at 70px -> gap 40px; dot 16px -> 40 + 8 */
+    left: -64px !important;
+    right: auto !important;
+    width: 16px;
+    height: 16px;
+  }
+  
+  .timeline-item::after {
+    /* connector should reach line center: 40px */
+    left: -45px !important;
+    right: auto !important;
+    width: 40px;
+    transform: translateY(-1px);
+  }
+
+  .event-card {
+    left:-5.2px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .events-hero {
+    padding: 4rem 1rem 1.5rem;
+  }
+  
+  .events-title {
+    font-size: 2.4rem;
+  }
+  
+  .events-timeline {
+    max-width: 100%;
+    padding: 0.75rem 1.5rem;
+  }
+  
+  .events-timeline::before {
+    left: 30px;
+    width: 2px;
+    top: 62px;
+  }
+  
+  .timeline-item {
+    width: 75%;
+    margin-left: 70px !important;
+    margin-right: 15px !important;
+    margin-bottom: 1.5rem;
+  }
+  
+  .event-card {
+    height: 300px;
+  }
+  
+  .event-title {
+    font-size: 1.5rem;
+  }
+  
+  .event-content {
+    padding: 15px;
+  }
+  
+  .event-description {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  
+  
+  
+  .timeline-item::before {
+    /* line at 30px, item at 70px -> gap 40px; dot 14px -> 40 + 7 */
+    left: -71px !important;
+    right: auto !important;
+    width: 14px;
+    height: 14px;
+  }
+  
+  .timeline-item::after {
+    /* connector length equals gap */
+    left: -52px !important;
+    right: auto !important;
+    width: 40px;
+    transform: translateY(-1px);
+  }
+  .event-card{
+    left:-13px !important;
+  }
+  
+  .timeline-event-name {
+    font-size: 1.4rem;
+  }
+  
+  .timeline-date {
+    font-size: 1rem;
+  }
+  
+  .timeline-location {
+    font-size: 0.9rem;
+  }
+  
+  .timeline-description {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  
+  .empty-card {
+    height: 100px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .events-hero {
+    padding: 3.5rem 0.75rem 1.25rem;
+  }
+  
+  .events-title {
+    font-size: 2rem;
+  }
+  
+  .events-timeline {
+    padding: 0.5rem 1.25rem;
+  }
+  
+  .events-timeline::before {
+    left: 25px;
+    width: 2px;
+    top: 53px;
+  }
+  
+  .timeline-item {
+    width: 80%;
+    margin-left: 60px !important;
+    margin-right: 12px !important;
+    margin-bottom: 1.25rem;
+  }
+  
+  
+  
+  .timeline-item::before {
+    /* line at 25px, item at 60px -> gap 35px; dot 12px -> 35 + 6 */
+    left: -61px !important;
+    width: 12px;
+    height: 12px;
+  }
+  
+  .timeline-item::after {
+    left: -45px !important;
+    width: 35px;
+    transform: translateY(-1px);
+  }
+
+  .event-card{
+    left : -10px !important;
+  }
+  
+  .timeline-event-name {
+    font-size: 1.3rem;
+  }
+  
+  .timeline-date {
+    font-size: 0.95rem;
+  }
+  
+  .timeline-location {
+    font-size: 0.85rem;
+  }
+  
+  .timeline-description {
+    font-size: 0.85rem;
+  }
+  
+  .empty-card {
+    height: 90px;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .events-hero {
+    padding: 3rem 0.5rem 1rem;
+  }
+  
+  .events-title {
+    font-size: 1.8rem;
+  }
+  
+  .events-timeline {
+    padding: 0.25rem 1rem;
+  }
+  
+  .events-timeline::before {
+    left: 20px;
+    width: 2px;
+    top: 44px;
+  }
+  
+  .timeline-item {
+    width: 82%;
+    margin-left: 50px !important;
+    margin-right: 10px !important;
+    margin-bottom: 1rem;
+  }
+  .event-card{
+    left : -10.3px !important;
+  }
+  
+  
+  .timeline-item::before {
+    /* line at 20px, item at 50px -> gap 30px; dot 10px -> 30 + 5 */
+    left: -51px !important;
+    width: 10px;
+    height: 10px;
+  }
+  
+  .timeline-item::after {
+    left: -39px !important;
+    width: 30px;
+  }
+  
+  .timeline-event-name {
+    font-size: 1.2rem;
+  }
+  
+  .timeline-date {
+    font-size: 0.9rem;
+  }
+  
+  .timeline-location {
+    font-size: 0.8rem;
+  }
+  
+  .timeline-description {
+    font-size: 0.8rem;
+  }
+  
+  .empty-card {
+    height: 80px;
+    border-radius: 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .events-title {
+    font-size: 1.6rem;
+  }
+  
+  .events-timeline::before {
+    left: 14px;
+    width: 2px;
+    top: 39px; /* 4px padding + 35px to center of 70px card */
+  }
+  
+  .timeline-item {
+    width: 95%;
+    margin-left: 35px !important;
+  }
+  
+  
+  
+  .timeline-item::before {
+    /* line at 14px, item at 35px -> gap 21px; dot 8px -> 21 + 4 */
+    left: -41px !important;
+    width: 8px;
+    height: 8px;
+  }
+  
+  .timeline-item::after {
+    left: -30px !important;
+    width: 21px;
+  }
+  
+  
+  .timeline-event-name {
+    font-size: 1.1rem;
+  }
+  
+  .empty-card {
+    height: 70px;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 600px) and (orientation: landscape) {
+  .events-hero {
+    padding: 2rem 1rem 1rem;
+  }
+  
+  .events-title {
+    font-size: 2.2rem;
+  }
+  
+  .timeline-item {
+    margin-bottom: 1rem;
+  }
+  
+  .empty-card {
+    height: 60px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .timeline-item:hover {
+    transform: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+  
+  .empty-card:hover {
+    transform: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+  
+  .timeline-item {
+    transition: none;
+  }
+  
+  .empty-card {
+    transition: none;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .events-timeline::before {
+    /* Keep crisp without altering height start/end */
+    transform: translateX(-50%);
+    transform-origin: center;
+  }
+  
+  .timeline-item::before {
+    transform: translateY(-50%) rotate(45deg);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-item {
+    transition: none;
+  }
+  
+  .empty-card {
+    transition: none;
+  }
+  
+  @keyframes dotPulse {
+    0%, 100% {
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7), 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+  }
+}
+
+/* Print styles */
+@media print {
+  .events-page {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .events-page::before {
+    display: none;
+  }
+  
+  .events-timeline::before {
+    background: #333 !important;
+  }
+  
+  .timeline-item::before {
+    background: #333 !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+  
+  .timeline-item::after {
+    background: #333 !important;
+  }
+  
+  .empty-card {
+    background: #f5f5f5 !important;
+    border: 1px solid #333 !important;
+    box-shadow: none !important;
+  }
+}
+
+.timeline-date {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #f0f0f0;
+  margin-bottom: 0.5rem;
+  font-family: 'ChettaVissto', sans-serif;
+}
+
+.timeline-content {
+  padding: 0.5rem 0;
+}
+
+.timeline-event-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: white;
+  font-family: 'ChettaVissto', sans-serif;
+}
+
+.timeline-location {
+  font-size: 1rem;
+  color: #ccc;
+  margin-bottom: 0.75rem;
+  font-style: italic;
+}
+
+.timeline-description {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #e0e0e0;
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7), 0 0 10px rgba(255, 215, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 18px rgba(255, 215, 0, 0.8);
+  }
+}
+

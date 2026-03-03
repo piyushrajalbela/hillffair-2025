@@ -1,0 +1,633 @@
+/* Sponsors page styles */
+/* Animated Sponsor badge (scroll swaps gold <-> silver) */
+.sponsor-badge {
+  margin-top: 10px; /* keep close to heading; overall vertical offset controlled by .sponsors-hero */
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: 'Chetta Vissto', cursive;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25), inset 0 1px 2px rgba(255,255,255,0.45);
+  transition: background 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
+  will-change: background, color, border-color, box-shadow, transform;
+}
+
+/* Grid of four circles under the secondary circle */
+.sponsors-grid--circles {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 16px 24px;
+  justify-content: center;
+  align-content: center;
+}
+
+.sponsor-logo-circle.small {
+  width: 100px;
+  height: 100px;
+  margin-top: 0;
+}
+
+/* Title Sponsor badge - premium style */
+.sponsor-badge.title {
+  margin-top: 18px;
+  color: #0a0a0a;
+  background: linear-gradient(135deg, #e8e8e8 0%, #ffffff 20%, #d4d4d4 40%, #ffffff 60%, #e8e8e8 80%, #ffffff 100%);
+  border-color: rgba(255, 255, 255, 0.8);
+  font-size: 24px;
+  padding: 12px 22px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.6), 0 0 20px rgba(255,255,255,0.2);
+}
+
+.sponsor-badge.gold {
+  margin-top: 18px;
+  color: #241a00;
+  background: linear-gradient(135deg, #ffd76b 0%, #ffbf3f 40%, #ffab00 60%, #ffd76b 100%);
+  border-color: rgba(255, 171, 0, 0.55);
+}
+
+.sponsor-badge.silver {
+  margin-top: 54px;
+  color: #1a1a1a;
+  background: linear-gradient(135deg, #f5f7fa 0%, #d7dbe3 40%, #b9c0cc 60%, #eef1f6 100%);
+  border-color: rgba(180, 186, 198, 0.65);
+}
+
+/* Gaming Sponsor badge */
+.sponsor-badge.gaming {
+  margin-top: 40px;
+  color: #061a0e;
+  background: linear-gradient(135deg, #a8ff78 0%, #78ffd6 50%, #40c9ff 100%);
+  border-color: rgba(64, 201, 255, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-badge { transition: none; }
+}
+/* Sponsor logo container - frame matches image size */
+.sponsor-logo-circle {
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(11, 16, 32, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  margin-top: 50px;
+  padding: 12px;
+  box-sizing: border-box;
+  min-width: calc(150px + 24px); /* image max-width + padding */
+  min-height: calc(150px + 24px); /* image max-height + padding */
+}
+
+/* Secondary circle placed under the Silver badge */
+.sponsor-logo-circle.secondary {
+  margin-top: 50px;
+}
+
+/* Circle for title sponsor - larger and more prominent */
+.sponsor-logo-circle.title {
+  margin-top: 50px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  background: rgba(11, 16, 32, 0.5);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), inset 0 1px 3px rgba(255, 255, 255, 0.15);
+  min-width: calc(150px + 24px); /* reduced width */
+  min-height: calc(150px + 24px);
+  max-width: calc(150px + 24px); /* constrain width */
+}
+
+/* Circle for gaming sponsor */
+.sponsor-logo-circle.gaming {
+  margin-top: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(11, 16, 32, 0.4);
+}
+
+.other-sponsors-title {
+  margin: 45px 0 0 0;
+  font-family: 'Chetta Vissto', cursive;
+  font-size: 36px;
+  line-height: 1.03;
+  color: var(--text, #ffffff);
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.28);
+}
+
+.sponsor-logo-circle img {
+  width: auto;
+  height: auto;
+  max-width: 150px;
+  max-height: 150px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 1px 4px rgba(0,0,0,0.25));
+}
+
+.sponsor-logo-circle.title img {
+  max-width: 150px;
+  max-height: 150px;
+}
+
+
+.sponsors-page {
+  position: relative;
+  min-height: 100vh;
+  --bg-offset-y: -180px; /* move image slightly higher */
+ background: url('/bgevent.png') center / cover no-repeat fixed;
+  overflow-x: hidden;
+}
+
+/* Light overlay over the Sponsors background (matches other pages) */
+.sponsors-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+
+/* Ensure page content renders above the overlay */
+.sponsors-page > * {
+  position: relative;
+  z-index: 1;
+}
+.sponsors-hero {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 20px;
+  margin-top: 120px;
+  margin-bottom: 112px; /* slightly more space above footer */
+  gap: 10px;
+}
+
+.sponsors-title {
+  margin: 0;
+  font-family: 'Chetta Vissto', cursive;
+  font-size: 64px;
+  line-height: 1.02;
+  color: var(--text, #ffffff);
+  text-shadow: 0 2px 14px rgba(0,0,0,0.35);
+}
+
+.sponsors-subtitle {
+  margin: -4px 0 0 0;
+  font-family: 'Chetta Vissto', cursive;
+  font-size: 26px;
+  line-height: 1.0;
+  letter-spacing: 0.04em;
+  color: var(--muted, #cfd3e6);
+  text-shadow: 0 1px 10px rgba(0,0,0,0.25);
+}
+
+.sponsors-section {
+  padding: 12px 0 40px;
+  background: transparent;
+}
+
+.sponsors-heading {
+  margin: 0 0 10px;
+  font-family: 'Chetta Vissto', cursive;
+  font-size: 36px;
+  line-height: 1.03;
+  color: var(--text, #ffffff);
+  text-align: left;
+}
+
+.sponsors-paragraph {
+  margin: 4px 0 0;
+  max-width: 100%;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted, #cfd3e6);
+  display: inline-block;
+  background: rgba(11, 16, 32, 0.55);
+  backdrop-filter: blur(2px);
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.sponsors-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.sponsor-card {
+  display: grid;
+  place-items: center;
+  background: rgba(11, 16, 32, 0.35);
+  border-radius: 10px;
+  padding: 20px;
+  min-height: 120px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.sponsor-logo {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 6px rgba(0,0,0,0.3));
+}
+
+/* Uniform logo sizes for all sponsors - maintain aspect ratio and responsive */
+.sponsor-logo--title {
+  max-width: 150px;
+  max-height: 150px;
+  width: auto;
+  height: auto;
+}
+
+.sponsor-logo--gold,
+.sponsor-logo--silver,
+.sponsor-logo--gaming,
+.sponsor-logo--small {
+  max-width: 150px;
+  max-height: 150px;
+  width: auto;
+  height: auto;
+}
+
+/* Golden Sponsor badge */
+.golden-sponsor {
+  margin-top: 14px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: 'Chetta Vissto', cursive;
+  letter-spacing: 0.02em;
+  color: #241a00;
+  background: linear-gradient(135deg, #ffd76b 0%, #ffbf3f 40%, #ffab00 60%, #ffd76b 100%);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25), inset 0 1px 2px rgba(255,255,255,0.45);
+  border: 1px solid rgba(255, 171, 0, 0.55);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+}
+
+/* Enhanced responsive design for Sponsors page */
+@media (max-width: 1400px) {
+  .sponsors-title { font-size: 58px; }
+  .sponsors-subtitle { font-size: 24px; }
+  .sponsors-hero { padding: 20px 18px; margin-top: 100px; }
+  .sponsor-logo-circle { 
+    width: auto; 
+    height: auto; 
+    min-width: calc(130px + 24px);
+    min-height: calc(130px + 24px);
+  }
+  .sponsor-logo-circle.title {
+    min-width: calc(130px + 24px);
+    min-height: calc(130px + 24px);
+    max-width: calc(130px + 24px);
+  }
+  .sponsor-logo-circle img {
+    max-width: 130px;
+    max-height: 130px;
+  }
+  .sponsor-logo-circle.title img {
+    max-width: 130px;
+    max-height: 130px;
+  }
+  .sponsor-logo-circle.small { width: auto; height: auto; }
+  .sponsor-logo--title { max-width: 130px; max-height: 130px; }
+  .sponsor-logo--gold,
+  .sponsor-logo--silver,
+  .sponsor-logo--gaming,
+  .sponsor-logo--small { max-width: 130px; max-height: 130px; }
+  .sponsor-badge.title { font-size: 22px; padding: 11px 20px; }
+  .other-sponsors-title { font-size: 34px; }
+}
+
+@media (max-width: 1200px) {
+  .sponsors-title { font-size: 52px; }
+  .sponsors-subtitle { font-size: 22px; }
+  .sponsors-hero { padding: 18px 16px; margin-top: 90px; }
+  .sponsor-logo-circle { 
+    width: auto; 
+    height: auto; 
+    margin-top: 40px;
+    min-width: calc(120px + 24px);
+    min-height: calc(120px + 24px);
+  }
+  .sponsor-logo-circle img {
+    max-width: 120px;
+    max-height: 120px;
+  }
+  .sponsor-logo-circle.secondary { margin-top: 40px; }
+  .sponsor-logo-circle.small { width: auto; height: auto; }
+  .sponsor-logo--gold,
+  .sponsor-logo--silver,
+  .sponsor-logo--gaming,
+  .sponsor-logo--small { max-width: 120px; max-height: 120px; }
+  .sponsors-grid--circles { margin-top: 48px; gap: 14px 20px; }
+  .other-sponsors-title { font-size: 32px; margin: 40px 0 0 0; }
+  .sponsor-badge { font-size: 20px; padding: 9px 16px; }
+}
+
+@media (max-width: 1024px) {
+  .sponsors-title { font-size: 48px; }
+  .sponsors-subtitle { font-size: 20px; }
+  .sponsors-hero { padding: 16px 14px; margin-top: 80px; margin-top: 80px; margin-bottom: 80px; }
+  .sponsor-logo-circle { 
+    width: auto; 
+    height: auto; 
+    margin-top: 35px;
+    min-width: calc(110px + 24px);
+    min-height: calc(110px + 24px);
+  }
+  .sponsor-logo-circle img {
+    max-width: 110px;
+    max-height: 110px;
+  }
+  .sponsor-logo-circle.secondary { margin-top: 35px; }
+  .sponsor-logo-circle.small { width: auto; height: auto; }
+  .sponsor-logo--gold,
+  .sponsor-logo--silver,
+  .sponsor-logo--gaming,
+  .sponsor-logo--small { max-width: 110px; max-height: 110px; }
+  .sponsors-grid--circles { 
+    margin-top: 44px; 
+    gap: 12px 18px;
+    grid-template-columns: repeat(2, auto);
+  }
+  .other-sponsors-title { font-size: 30px; margin: 35px 0 0 0; }
+  .sponsor-badge { font-size: 18px; padding: 8px 14px; }
+  .sponsor-badge.gold { margin-top: 16px; }
+  .sponsor-badge.silver { margin-top: 48px; }
+}
+
+@media (max-width: 992px) {
+  .sponsors-title { font-size: 44px; }
+  .sponsors-subtitle { font-size: 19px; }
+  .sponsors-hero { padding: 14px 12px; margin-top: 70px; }
+  .sponsor-logo-circle { 
+    width: auto; 
+    height: auto; 
+    margin-top: 30px;
+    min-width: calc(100px + 24px);
+    min-height: calc(100px + 24px);
+  }
+  .sponsor-logo-circle img {
+    max-width: 100px;
+    max-height: 100px;
+  }
+  .sponsor-logo-circle.secondary { margin-top: 30px; }
+  .sponsor-logo-circle.small { width: auto; height: auto; }
+  .sponsor-logo--gold,
+  .sponsor-logo--silver,
+  .sponsor-logo--gaming,
+  .sponsor-logo--small { max-width: 100px; max-height: 100px; }
+  .sponsors-grid--circles { margin-top: 40px; gap: 10px 16px; }
+  .other-sponsors-title { font-size: 28px; margin: 32px 0 0 0; }
+}
+
+@media (max-width: 768px) {
+  .sponsors-title { font-size: 40px; }
+  .sponsors-subtitle { font-size: 18px; }
+  .sponsors-hero { 
+    padding: 12px 10px; 
+    margin-top: 60px;
+    min-height: 50vh;
+    margin-bottom: 84px; /* slightly more gap on mobile */
+  }
+  .sponsor-logo-circle { 
+    width: auto; 
+    height: auto; 
+    margin-top: 25px;
+    min-width: calc(95px + 24px);
+    min-height: calc(95px + 24px);
+  }
+  .sponsor-logo-circle img {
+    max-width: 95px;
+    max-height: 95px;
+  }
+  .sponsor-logo-circle.secondary { margin-top: 25px; }
+  .sponsor-logo-circle.small { width: auto; height: auto; }
+  .sponsor-logo--gold,
+  .sponsor-logo--silver,
+  .sponsor-logo--gaming,
+  .sponsor-logo--small { max-width: 95px; max-height: 95px; }
+  .sponsors-grid--circles { 
+    margin-top: 36px; 
+    gap: 8px 14px;
+    grid-template-columns: repeat(2, auto);
+  }
+  .other-sponsors-title { font-size: 26px; margin: 28px 0 0 0; }
+  .sponsor-badge { font-size: 16px; padding: 7px 12px; }
+  .sponsor-badge.gold { margin-top: 14px; }
+  .sponsor-badge.silver { margin-top: 42px; }
+}
+
+@media (max-width: 640px) {
+  .sponsors-title { font-size: 36px; }
+  .sponsors-subtitle { font-size: 16px; }
+  .sponsors-hero { 
+    padding: 10px 8px; 
+    margin-top: 50px;
+    min-height: 45vh;
+    gap: 8px;
+    margin-bottom: 72px;
+  }
+  .sponsor-logo-circle { 
+    width: auto; 
+    height: auto; 
+    margin-top: 20px;
+    min-width: calc(80px + 24px);
+    min-height: calc(80px + 24px);
+  }
+  .sponsor-logo-circle img {
+    max-width: 80px;
+    max-height: 80px;
+  }
+  .sponsor-logo-circle.secondary { margin-top: 20px; }
+  .sponsor-logo-circle.small { width: auto; height: auto; }
+  .sponsor-logo--gold,
+  .sponsor-logo--silver,
+  .sponsor-logo--gaming,
+  .sponsor-logo--small { max-width: 80px; max-height: 80px; }
+  .sponsors-grid--circles { 
+    margin-top: 32px; 
+    gap: 6px 12px;
+    grid-template-columns: repeat(2, auto);
+  }
+  .other-sponsors-title { font-size: 24px; margin: 25px 0 0 0; }
+  .sponsor-badge { font-size: 15px; padding: 6px 10px; }
+  .sponsor-badge.gold { margin-top: 12px; }
+  .sponsor-badge.silver { margin-top: 38px; }
+}
+
+@media (max-width: 480px) {
+  .sponsors-title { font-size: 32px; }
+  .sponsors-subtitle { font-size: 15px; }
+  .sponsors-hero { 
+    padding: 8px 6px; 
+    margin-top: 40px;
+    min-height: 40vh;
+    gap: 6px;
+  }
+  .sponsor-logo-circle { 
+    width: auto; 
+    height: auto; 
+    margin-top: 18px;
+    min-width: calc(70px + 24px);
+    min-height: calc(70px + 24px);
+  }
+  .sponsor-logo-circle img {
+    max-width: 70px;
+    max-height: 70px;
+  }
+  .sponsor-logo-circle.secondary { margin-top: 18px; }
+  .sponsor-logo-circle.small { width: auto; height: auto; }
+  .sponsor-logo--gold,
+  .sponsor-logo--silver,
+  .sponsor-logo--gaming,
+  .sponsor-logo--small { max-width: 70px; max-height: 70px; }
+  .sponsors-grid--circles { 
+    margin-top: 28px; 
+    gap: 5px 10px;
+    grid-template-columns: repeat(2, auto);
+  }
+  .other-sponsors-title { font-size: 22px; margin: 22px 0 0 0; }
+  .sponsor-badge { font-size: 14px; padding: 5px 8px; }
+  .sponsor-badge.gold { margin-top: 10px; }
+  .sponsor-badge.silver { margin-top: 34px; }
+  .sponsors-page { background-attachment: scroll; }
+}
+
+@media (max-width: 360px) {
+  .sponsors-title { font-size: 28px; }
+  .sponsors-subtitle { font-size: 14px; }
+  .sponsors-hero { 
+    padding: 6px 4px; 
+    margin-top: 30px;
+    min-height: 35vh;
+    gap: 4px;
+  }
+  .sponsor-logo-circle { 
+    width: auto; 
+    height: auto; 
+    margin-top: 15px;
+    min-width: calc(65px + 24px);
+    min-height: calc(65px + 24px);
+  }
+  .sponsor-logo-circle img {
+    max-width: 65px;
+    max-height: 65px;
+  }
+  .sponsor-logo-circle.secondary { margin-top: 15px; }
+  .sponsor-logo-circle.small { width: auto; height: auto; }
+  .sponsor-logo--gold,
+  .sponsor-logo--silver,
+  .sponsor-logo--gaming,
+  .sponsor-logo--small { max-width: 65px; max-height: 65px; }
+  .sponsors-grid--circles { 
+    margin-top: 24px; 
+    gap: 4px 8px;
+    grid-template-columns: repeat(2, auto);
+  }
+  .other-sponsors-title { font-size: 20px; margin: 20px 0 0 0; }
+  .sponsor-badge { font-size: 13px; padding: 4px 6px; }
+  .sponsor-badge.gold { margin-top: 8px; }
+  .sponsor-badge.silver { margin-top: 30px; }
+}
+
+/* Landscape orientation optimizations */
+@media (max-height: 600px) and (orientation: landscape) {
+  .sponsors-hero { 
+    margin-top: 20px;
+    min-height: 80vh;
+    padding: 10px;
+  }
+  .sponsors-title { font-size: 32px; }
+  .sponsors-subtitle { font-size: 16px; }
+  .sponsor-logo-circle { 
+    width: auto; 
+    height: auto; 
+    margin-top: 10px;
+    min-width: calc(80px + 24px);
+    min-height: calc(80px + 24px);
+  }
+  .sponsor-logo-circle img {
+    max-width: 80px;
+    max-height: 80px;
+  }
+  .sponsor-logo-circle.secondary { margin-top: 10px; }
+  .sponsor-logo-circle.small { width: auto; height: auto; }
+  .sponsor-logo--gold,
+  .sponsor-logo--silver,
+  .sponsor-logo--gaming,
+  .sponsor-logo--small { max-width: 80px; max-height: 80px; }
+  .sponsors-grid--circles { margin-top: 20px; }
+  .other-sponsors-title { font-size: 20px; margin: 15px 0 0 0; }
+  .sponsor-badge { font-size: 12px; padding: 4px 6px; }
+  .sponsor-badge.gold { margin-top: 6px; }
+  .sponsor-badge.silver { margin-top: 25px; }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .sponsor-logo-circle {
+    border-width: 3px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25), inset 0 1px 2px rgba(255,255,255,0.15);
+  }
+  .sponsor-badge {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2), inset 0 1px 2px rgba(255,255,255,0.4);
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .sponsor-logo-circle img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+  .sponsor-logo {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-badge {
+    transition: none;
+    will-change: auto;
+  }
+}
+
+/* Print styles */
+@media print {
+  .sponsors-page {
+    background: white !important;
+    color: black !important;
+  }
+  .sponsors-page::before {
+    display: none;
+  }
+  .sponsors-title,
+  .sponsors-subtitle,
+  .other-sponsors-title {
+    color: black !important;
+    text-shadow: none;
+  }
+  .sponsor-badge {
+    background: #f0f0f0 !important;
+    color: black !important;
+    border: 1px solid #ccc !important;
+    box-shadow: none;
+  }
+  .sponsor-logo-circle {
+    border: 2px solid #ccc !important;
+    background: #f9f9f9 !important;
+    box-shadow: none;
+  }
+}

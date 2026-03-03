@@ -1,0 +1,169 @@
+/* Container */
+.ragam-cards {
+  width: 100%;
+  margin: 20px 0 40px 0; /* reduced both top and bottom margins for tighter spacing */
+  padding: 24px 0 40px;
+  background: transparent; /* hero bg already set by section */
+}
+
+.ragam-cards__grid {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 0 24px;
+  flex-wrap: nowrap;
+}
+
+/* Card */
+.performer-card {
+  position: relative;
+  width: clamp(260px, 25vw, 400px);
+  height: clamp(360px, 44vh, 520px);
+  border-radius: 0; /* sharp edges */
+  overflow: hidden;
+  box-shadow: 0 18px 36px rgba(0,0,0,0.45);
+  transition: box-shadow 220ms ease;
+  transform-origin: center;
+  /* Apply static rotation and skew; flip skew to match gallery direction */
+  transform: rotate(-10deg) skew(0.21deg, 0deg);
+  /* clip-path: polygon(18% 0, 100% 0, 82% 100%, 0 100%); */
+}
+.performer-card:hover { 
+  box-shadow: 0 26px 48px rgba(0,0,0,0.55);
+}
+
+.performer-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.95) contrast(1.05);
+  transform: rotate(10deg) skew(-0.21deg, 0deg);
+  scale: 115%;
+}
+
+/* subtle accent tint */
+.performer-card__tint {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* top-right arrow */
+.performer-card__arrow {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 3;
+  opacity: 0.9;
+}
+
+/* bottom-only overlay below the text (nudged up) */
+.performer-card__band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 60%;
+  height: 38%;
+  background: rgba(0,0,0,0.80);
+  backdrop-filter: blur(2px);
+  z-index: 2;
+  pointer-events: none;
+  transform: rotate(10deg) skew(-0.21deg, 0deg);
+}
+
+/* title text positioned just above the overlay */
+.performer-card__title {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 79%;
+  transform: translateY(-50%) rotate(10deg) skew(-0.21deg, 0deg);
+  z-index: 3;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.45);
+  font-family: 'Chetta Vissto', cursive;
+  line-height: 0.98; /* slightly tighter overall title spacing */
+}
+
+/* ensure any lingering date element is hidden */
+.performer-card__date { display: none !important; }
+.performer-card__line {
+  font-size: clamp(36px, 6vw, 60px);
+  line-height: 0.92; /* reduce gap between lines */
+  margin: 0; /* remove extra spacing */
+}
+
+/* date bottom-right */
+.performer-card__date {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  z-index: 3;
+  color: #fff;
+  font-size: clamp(14px, 2.2vw, 20px);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  font-weight: 600;
+}
+
+/* star bottom-left (optional) */
+.performer-card__star {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 3;
+  color: #fff;
+  font-size: clamp(18px, 2.6vw, 24px);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+@media (max-width: 900px) {
+  .ragam-cards__grid {
+    gap: 16px;
+    padding: 0 12px;
+    justify-content: center;
+  }
+  .performer-card {
+    width: clamp(220px, 32vw, 280px);
+    height: clamp(320px, 46vh, 420px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .performer-card {
+    clip-path: polygon(20% 0, 100% 0, 80% 100%, 0 100%);
+  }
+}
+
+@media (max-width: 640px) {
+  .ragam-cards__grid {
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  .performer-card {
+    /* Slight tilt with skewed sides */
+    transform: rotate(-12deg) skew(-12deg, 0deg);
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .performer-card__img {
+    /* Counter rotate + counter-skew so content looks upright */
+    transform: rotate(12deg) skew(12deg, 0deg);
+    scale: 115%;
+  }
+  .performer-card__band {
+    /* Counter the parent transforms */
+    transform: rotate(12deg) skew(12deg, 0deg);
+  }
+  .performer-card__title {
+    /* Keep vertical placement and counter the parent transforms */
+    transform: translateY(-50%) rotate(12deg) skew(12deg, 0deg);
+  }
+  .performer-card__line {
+    /* Increase title size on mobile */
+    font-size: clamp(46px, 9.5vw, 72px);
+  }
+}

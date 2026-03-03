@@ -1,0 +1,452 @@
+/* Teams Page Styling */
+@font-face {
+  font-family: 'Chetta Vissto';
+  src: url('/chetta_vissto/ChettaVissto.woff2') format('woff2'),
+       url('/chetta_vissto/ChettaVissto.woff') format('woff'),
+       url('/chetta_vissto/ChettaVissto.ttf') format('truetype'),
+       url('/chetta_vissto/ChettaVissto.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+.teams-container {
+  min-height: 100vh;
+  width: 100%;
+  --bg-offset-y: -180px; /* move image slightly higher */
+  background: url('/bgevent.png') center / cover no-repeat fixed;
+  position: relative;
+  padding: 2rem 0;
+}
+
+.teams-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.teams-content {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 10rem; /* Increased padding to lower the content */
+}
+
+.teams-title {
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: white;
+  text-transform: uppercase;
+  margin-bottom: 4rem; /* Increased margin to lower buttons */
+  text-align: center;
+  font-family: 'Chetta Vissto', cursive;
+}
+
+.teams-buttons {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.teams-buttons button {
+  background-color: transparent;
+  color: white;
+  border: 2px solid white;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.teams-buttons button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-3px);
+}
+
+.teams-buttons button.active {
+  background-color: white;
+  color: black;
+  transform: translateY(-3px);
+}
+
+/* Team Members Grid */
+.team-members-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+}
+
+/* Two-column layout specifically for Clubs category */
+.clubs-grid {
+  grid-template-columns: 1fr; /* rows stack vertically */
+  row-gap: 2rem; /* space between club rows */
+}
+
+/* Club row grouping */
+.club-row-title {
+  color: #fff;
+  font-family: 'Chetta Vissto', cursive;
+  font-size: 1.5rem;
+  margin: 0 0 0.75rem 0;
+}
+
+.clubs-grid .team-card {
+  margin: 0; /* remove auto margins in club rows */
+}
+
+.club-row-cards {
+  display: grid;
+  grid-template-columns: repeat(2, max-content); /* shrink columns to card width */
+  column-gap: 1.25rem; /* add horizontal space between cards */
+  justify-content: center; /* center the pair within the row */
+}
+
+@media (max-width: 640px) {
+  .club-row-cards {
+    grid-template-columns: 1fr; /* stack on small screens to avoid overflow */
+    justify-content: stretch;
+  }
+}
+/* Team Card Styling (original minimal) */
+.team-card {
+  width: 340px;
+  height: 520px;
+  background: rgba(0, 0, 0, 0.35); /* darker glass */
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: var(--text);
+  font-weight: 600;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  margin: 0 auto;
+  border-radius: 20px;
+  backdrop-filter: blur(3px); /* reduced blur */
+  overflow: hidden;
+  will-change: transform;
+}
+
+.team-card-image {
+  width: 100%;
+  /* More extreme portrait aspect ratio */
+  aspect-ratio: 2 / 3;
+  height: auto;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.team-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fill portrait container without distortion */
+  transition: transform 0.3s ease;
+}
+
+.team-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center; /* center content horizontally */
+  text-align: center;  /* center text below images */
+  align-self: stretch; /* ensure it spans full card width */
+  width: 100%;         /* explicit full width for centering */
+  flex-grow: 1;
+  gap: 0px;
+  padding-top: 20px;
+  padding-bottom: 10px;
+}
+
+.team-card-content h3 {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.team-card-content p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.team-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.team-card:hover .team-card-image {
+  filter: brightness(1.08) saturate(1.05);
+}
+
+.team-card:hover .team-card-image img {
+  transform: scale(1.05);
+}
+
+.team-card:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.35);
+  outline-offset: 2px;
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08), 0 10px 20px rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Enhanced responsive design for Teams page */
+@media (max-width: 1400px) {
+  .teams-title { font-size: 4rem; }
+  .teams-content { padding-top: 8rem; }
+  .team-members-grid { width: 92%; }
+}
+
+@media (max-width: 1200px) {
+  .teams-title { font-size: 3.8rem; }
+  .teams-content { padding-top: 7rem; }
+  .team-members-grid { 
+    grid-template-columns: repeat(3, 1fr);
+    width: 96%;
+    gap: 2rem;
+  }
+  .team-card { width: 320px; height: 500px; }
+}
+
+@media (max-width: 1024px) {
+  .teams-title { font-size: 3.5rem; }
+  .teams-content { padding-top: 6rem; }
+  .teams-buttons { gap: 1.2rem; }
+  .teams-buttons button { 
+    padding: 0.7rem 1.3rem; 
+    font-size: 0.95rem;
+  }
+  .team-members-grid {
+    grid-template-columns: repeat(2, 1fr);
+    width: 92%;
+    gap: 2.5rem;
+  }
+  .team-card { width: 300px; height: 480px; }
+}
+
+@media (max-width: 900px) {
+  .teams-title { font-size: 3.2rem; }
+  .teams-content { padding-top: 5rem; }
+  .teams-buttons { 
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 90%;
+    gap: 1rem;
+  }
+  .teams-buttons button { 
+    flex: 1 1 calc(50% - 0.5rem);
+    min-width: 140px;
+  }
+  .team-members-grid { width: 88%; }
+}
+
+@media (max-width: 768px) {
+  .teams-title { font-size: 2.8rem; }
+  .teams-content { padding-top: 4rem; }
+  .teams-buttons {
+    flex-direction: column;
+    width: 85%;
+    gap: 0.8rem;
+  }
+  .teams-buttons button {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+  .team-members-grid {
+    grid-template-columns: 1fr;
+    width: 85%;
+    gap: 2.5rem;
+  }
+  .team-card { 
+    width: 100%;
+    max-width: 360px;
+    height: 540px;
+  }
+  
+  /* Clubs grid mobile optimization */
+  .clubs-grid .club-row-cards {
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+    gap: 1rem;
+  }
+  .clubs-grid .team-card {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .teams-title { font-size: 2.4rem; }
+  .teams-content { padding-top: 3rem; }
+  .teams-container { padding: 1rem 0; }
+  .teams-buttons {
+    width: 90%;
+    gap: 0.6rem;
+  }
+  .teams-buttons button {
+    padding: 0.7rem 0.8rem;
+    font-size: 0.85rem;
+    border-radius: 25px;
+  }
+  .team-members-grid {
+    width: 92%;
+    gap: 2rem;
+  }
+  .team-card {
+    width: 100%;
+    max-width: 340px;
+    height: 520px;
+    padding: 16px;
+  }
+  .team-card-content h3 { font-size: 1.1rem; }
+  .team-card-content p { font-size: 0.9rem; }
+  
+  /* Club row title mobile styling */
+  .club-row-title {
+    font-size: 1.3rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .teams-title { font-size: 2rem; }
+  .teams-content { padding-top: 2.5rem; }
+  .teams-container { padding: 0.5rem 0; }
+  .teams-buttons {
+    width: 95%;
+    gap: 0.5rem;
+  }
+  .teams-buttons button {
+    padding: 0.6rem 0.7rem;
+    font-size: 0.8rem;
+    border-radius: 20px;
+  }
+  .team-members-grid {
+    width: 95%;
+    gap: 1rem;
+  }
+  .team-card {
+    width: 100%;
+    max-width: 260px;
+    height: 300px;
+    padding: 10px;
+  }
+  .team-card-content h3 { font-size: 1rem; }
+  .team-card-content p { font-size: 0.85rem; }
+  .team-card-image { border-radius: 10px; }
+  
+  /* Club row mobile optimization */
+  .club-row-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .teams-title { font-size: 1.8rem; }
+  .teams-content { padding-top: 2rem; }
+  .teams-buttons button {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.75rem;
+  }
+  .team-card {
+    max-width: 240px;
+    height: 280px;
+    padding: 8px;
+  }
+  .team-card-content h3 { font-size: 0.95rem; }
+  .team-card-content p { font-size: 0.8rem; }
+  .club-row-title { font-size: 1.1rem; }
+}
+
+/* Landscape orientation optimizations */
+@media (max-height: 600px) and (orientation: landscape) {
+  .teams-content { padding-top: 2rem; }
+  .teams-title { font-size: 2.5rem; }
+  .teams-buttons { margin-bottom: 2rem; }
+  .team-card { height: 280px; }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .teams-buttons button {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+  .team-card:hover {
+    transform: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+  .team-card:active {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .team-card-image img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .team-card {
+    transition: none;
+  }
+  .team-card-image img {
+    transition: none;
+  }
+  .teams-buttons button {
+    transition: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .teams-container {
+    background: white !important;
+    color: black !important;
+  }
+  .teams-container::before {
+    display: none;
+  }
+  .teams-buttons {
+    display: none;
+  }
+  .team-card {
+    background: white !important;
+    border: 1px solid #ccc !important;
+    color: black !important;
+  }
+}
+

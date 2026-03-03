@@ -1,0 +1,729 @@
+.hero-section {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0; /* remove bottom spacing to eliminate gap to About */
+    background: #290307; /* landing page background color */
+    background-image: none;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: initial;
+    color: white;
+    position: relative;
+    overflow-x: hidden;
+}
+  
+  .hero-container {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  
+  .hero-content {
+    flex: 1;
+    min-width: 280px;
+  }
+  
+  
+  
+  .hero-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #8de4b6;
+  }
+  
+  .hero-btn {
+    background: #ff5f6d;
+    padding: 12px 25px;
+    border-radius: 8px;
+    color: white;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  
+  .hero-btn:hover {
+    background: #ff2e47;
+    transform: scale(1.05);
+  }
+  
+  .hero-image {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+  
+  @font-face {
+    font-family: 'ChettaVissto';
+    src: url('/chetta_vissto/ChettaVissto.woff2') format('woff2'),
+         url('/chetta_vissto/ChettaVissto.woff') format('woff'),
+         url('/chetta_vissto/ChettaVissto.ttf') format('truetype'),
+         url('/chetta_vissto/ChettaVissto.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  .hero-title {
+    position: relative;
+    font-size: clamp(24px, 3vw, 42px);
+    line-height: 1.2;
+  }
+
+  /* Content boxes flanking the gallery */
+  .content-box {
+    position: relative;
+    z-index: 4; /* below gallery to avoid overlay */
+    width: 100svw; /* full-bleed, ignores scrollbar width */
+    max-width: none;
+    left: auto;
+    right: auto;
+    transform: none;
+    margin-left: calc(50% - 50svw); /* breakout to touch edges */
+    margin-right: calc(50% - 50svw);
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding: 3rem 2rem; /* restore slimmer vertical padding */
+    min-height: clamp(320px, 40vh, 600px); /* restore original-ish box height */
+    box-sizing: border-box;
+    background: #9df6bc; /* dark background to match theme */
+    border-radius: 0;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    color: #061833; /* light text for contrast */
+    text-align: center;
+    backdrop-filter: none; /* remove blur on dark theme */
+    overflow: hidden; /* needed for clip-path edges */
+}
+
+/* Adjust heading color for stronger contrast */
+.content-box h3 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #061533; /* brighter heading */
+}
+
+/* Body text slightly dimmed for hierarchy */
+.content-box p {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  opacity: 0.9;
+  color: #cbd5e1; /* light grey text for readability */
+}
+
+/* Diagonal cuts to align with gallery inclination */
+.content-box--above {
+  margin-top: 2.5rem; /* restore default spacing */
+  margin-bottom: 0; /* remove tightened negative gap */
+  clip-path: polygon(0 104px, 100% 0, 100% 100%, 0 calc(100% - 104px)); /* soften slope to prior look */
+}
+
+.content-box--below {
+  margin-top: -2vh; /* increased overlap to reduce gap further */
+  /* Top slope goes down from left to right; bottom stays as is */
+  clip-path: polygon(0 0, 100% 112px, 100% calc(100% - 112px), 0 100%);
+}
+
+  /* Wider inner content area */
+  .content-box-inner {
+    width: 100%;
+    max-width: min(1600px, 96vw);
+    margin: 0 auto;
+    padding-top: 3rem; /* slightly lower, not too low */
+}
+
+.content-box h3 {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* Letter-by-letter animation base styles */
+.heading {
+    white-space: nowrap;
+}
+.heading-letter {
+    display: inline-block;
+    opacity: 1; /* ensure letters are visible by default */
+    will-change: auto;
+    transition: none; /* disable letter animations */
+    transform: none; /* static letters */
+}
+
+/* Optional: direction-specific initial offsets if CSS-only is needed
+.heading--hillffair .heading-letter { transform: translateX(40px); }
+.heading--astitva .heading-letter { transform: translateX(-40px); }
+*/
+
+  .content-box p {
+    font-size: clamp(1rem, 1.2vw, 1.125rem); /* slightly smaller body to restore layout */
+    opacity: 0.9;
+  }
+  /* Landing Page Styles */
+  .about {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .services {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .services-header {
+    position: relative;
+    width: 100%;
+    padding: 0.2rem;
+    background-color: transparent;
+    will-change: transform;
+  }
+
+  .services-header img {
+    object-fit: contain;
+    width: 100%;
+    height: 200px;
+  }
+
+  .services-header:nth-child(1),
+  .services-header:nth-child(3) {
+    transform: translateX(100%) translateY(0%);
+  }
+
+  .services-header:nth-child(2) {
+    transform: translateX(-100%) translateY(0%);
+    z-index: 2;
+  }
+
+  .services-copy {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin-top: 155vh;
+    padding: 2rem 2rem 25vh 2rem;
+    text-align: center;
+  }
+
+  .animate-text {
+    position: relative;
+    width: 60%;
+    margin: 0 auto;
+    color: #4f4f4f;
+    --clip-value: 100%;
+    font-size: 4rem;
+    font-weight: 900;
+    letter-spacing: -0.15rem;
+    line-height: 1.125;
+    text-align: center;
+  }
+
+  .animate-text::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #fff;
+    clip-path: inset(0 0 var(--clip-value) 0);
+    will-change: clip-path;
+  }
+
+  .outro {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .outro-img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .outro-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 1000px) {
+    .animate-text {
+      font-size: 2rem;
+      letter-spacing: -0.05rem;
+      width: 100%;
+    }
+  }
+
+/* Enhanced Responsive Design for Hero Section */
+
+/* Large screens and desktops */
+@media (min-width: 1200px) {
+  .hero-section {
+    padding: 0 40px 100px 40px;
+  }
+  
+  .content-box {
+    padding: 4rem 3rem;
+    min-height: clamp(400px, 45vh, 700px);
+  }
+  
+  .content-box h3 {
+    font-size: clamp(3rem, 7vw, 6rem);
+  }
+  
+  .content-box p {
+    font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+  }
+}
+
+/* Tablets and medium screens */
+@media (max-width: 1199px) and (min-width: 769px) {
+  .hero-section {
+    padding: 0 30px 80px 30px;
+  }
+  
+  .content-box {
+    padding: 3rem 2.5rem;
+    min-height: clamp(350px, 42vh, 650px);
+  }
+  
+  .content-box h3 {
+    font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+  }
+  
+  .content-box p {
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+  }
+  
+  .animate-text {
+    font-size: 3.5rem;
+    width: 70%;
+  }
+}
+
+/* Mobile landscape and small tablets */
+@media (max-width: 768px) and (min-width: 481px) {
+  .hero-section {
+    padding: 0 20px 60px 20px;
+  }
+  
+  .content-box {
+    padding: 2.5rem 2rem;
+    min-height: clamp(300px, 38vh, 500px);
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .content-box h3 {
+    font-size: clamp(2.2rem, 8vw, 4rem);
+    line-height: 1.05;
+  }
+  
+  .content-box p {
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+    line-height: 1.5;
+  }
+  
+  .content-box--above {
+    clip-path: polygon(0 80px, 100% 0, 100% 100%, 0 calc(100% - 80px));
+  }
+  
+  .content-box--below {
+    clip-path: polygon(0 0, 100% 90px, 100% calc(100% - 90px), 0 100%);
+  }
+  
+  .animate-text {
+    font-size: 2.8rem;
+    width: 85%;
+    letter-spacing: -0.08rem;
+  }
+  
+  .services-copy {
+    padding: 1.5rem 1.5rem 20vh 1.5rem;
+  }
+}
+
+/* Mobile portrait */
+@media (max-width: 480px) {
+  .hero-section {
+    padding: 0 15px 50px 15px;
+  }
+  
+  .content-box {
+    padding: 2rem 1.5rem;
+    min-height: clamp(280px, 35vh, 450px);
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .content-box h3 {
+    font-size: clamp(1.8rem, 9vw, 3.2rem);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  
+  .content-box p {
+    font-size: clamp(0.9rem, 3vw, 1rem);
+    line-height: 1.4;
+  }
+  
+  .content-box-inner {
+    padding-top: 2rem;
+  }
+  
+  .content-box--above {
+    clip-path: polygon(0 60px, 100% 0, 100% 100%, 0 calc(100% - 60px));
+    margin-bottom: 0.5rem;
+  }
+  
+  .content-box--below {
+    clip-path: polygon(0 0, 100% 70px, 100% calc(100% - 70px), 0 100%);
+    margin-top: -0.8vh;
+  }
+  
+  .animate-text {
+    font-size: 2.2rem;
+    width: 95%;
+    letter-spacing: -0.05rem;
+    line-height: 1.1;
+  }
+  
+  .services-copy {
+    padding: 1rem 1rem 15vh 1rem;
+    margin-top: 120vh;
+  }
+  
+  .services-header img {
+    height: 150px;
+  }
+  
+  /* Adjust card container for mobile */
+  .flex.w-full.p-6 {
+    padding: 1rem;
+    gap: 1rem;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 360px) {
+  .hero-section {
+    padding: 0 12px 40px 12px;
+  }
+  
+  .content-box {
+    padding: 1.5rem 1rem;
+    min-height: clamp(250px, 32vh, 400px);
+  }
+  
+  .content-box h3 {
+    font-size: clamp(1.5rem, 10vw, 2.8rem);
+    margin-bottom: 0.8rem;
+  }
+  
+  .content-box p {
+    font-size: clamp(0.85rem, 3.5vw, 0.95rem);
+  }
+  
+  .animate-text {
+    font-size: 1.8rem;
+    width: 100%;
+  }
+  
+  .services-copy {
+    padding: 0.8rem 0.8rem 12vh 0.8rem;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 600px) and (orientation: landscape) {
+  .hero-section {
+    padding: 0 20px 0 20px;
+  }
+  
+  .content-box {
+    min-height: clamp(200px, 60vh, 350px);
+    padding: 2rem 2rem;
+  }
+  
+  .content-box h3 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    margin-bottom: 0.5rem;
+  }
+  
+  .content-box p {
+    font-size: clamp(0.9rem, 1.8vw, 1rem);
+    line-height: 1.3;
+  }
+  
+  .animate-text {
+    font-size: 2rem;
+    width: 80%;
+  }
+  
+  .services-copy {
+    padding: 1rem 1rem 10vh 1rem;
+    margin-top: 100vh;
+  }
+  
+  .services-header img {
+    height: 120px;
+  }
+}
+
+/* Very wide screens */
+@media (min-width: 1600px) {
+  .content-box {
+    max-width: 1800px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 5rem 4rem;
+  }
+  
+  .content-box h3 {
+    font-size: clamp(4rem, 6vw, 7rem);
+  }
+  
+  .content-box p {
+    font-size: clamp(1.2rem, 1.2vw, 1.4rem);
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .services-header img,
+  .hero-image img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .content-box,
+  .animate-text,
+  .services-header {
+    transition: none;
+    animation: none;
+  }
+  
+  .animate-text::before {
+    animation: none;
+    clip-path: none;
+  }
+  
+  .reveal {
+    transition: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .hero-section {
+    background: white;
+    color: black;
+    padding: 20px;
+  }
+  
+  .content-box {
+    background: white;
+    color: black;
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+  
+  .animate-text {
+    color: black;
+  }
+  
+  .animate-text::before {
+    display: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .animate-text {
+    font-size: 2rem;
+    letter-spacing: -0.05rem;
+    width: 100%;
+  }
+}
+
+/* Simple reveal transitions for headings */
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  will-change: auto;
+}
+.reveal-right { transform: none; }
+.reveal-left { transform: none; }
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-header {
+  position: relative;
+  width: 100%;
+  min-height: 100vh; /* restrict overlay to first view /* clip overlay at header bounds */
+  /* Full-bleed breakout: ensure parallax touches viewport edges */
+  margin-left: calc(50% - 50svw);
+  margin-right: calc(50% - 50svw);
+  width: 100svw;
+}
+
+/* ==============================================
+   FINAL FIX – Remove excess gap but keep slight space
+   ============================================== */
+
+/* Make hero and footer connect neatly */
+.hero-section {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Slight overlap fix between hero and footer */
+.hero-section + footer {
+  margin-top: -8px !important; /* small lift upwards */
+  padding-top: 15px !important;
+}
+
+/* Footer overall structure */
+footer.footer {
+  position: relative;
+  margin-top: 0 !important;
+  padding-top: 25px;
+  padding-bottom: 15px; /* slight bottom breathing space */
+}
+
+/* Adjust copyright neatly */
+footer .copyright,
+.copyright-section,
+.copyright {
+  position: relative;
+  top: -10px;          /* move a bit upward */
+  margin-bottom: 5px;  /* keep small space below */
+  padding: 0;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Maintain layout consistency */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+footer.footer {
+  margin-top: auto;
+}
+
+/* Responsive fine-tuning */
+@media (max-width: 768px) {
+  footer .copyright,
+  .copyright-section,
+  .copyright {
+    top: -8px;
+    margin-bottom: 8px;
+  }
+}
+/* ==============================================
+   TIGHTEN GAP BETWEEN FOOTER CONTENT & COPYRIGHT
+   ============================================== */
+
+/* Reduce vertical gap between footer main content and copyright */
+footer.footer > *:last-child,
+footer .copyright,
+.copyright-section,
+.copyright {
+  margin-top: 0 !important;     /* remove extra top margin */
+  padding-top: 5px !important;  /* keep tiny gap */
+  line-height: 1.3;
+  position: relative;
+  top: -5px; /* slightly move up */
+}
+
+/* Optional: if your footer has a container div above copyright */
+footer .footer-content {
+  margin-bottom: 5px !important; /* reduce bottom gap above copyright */
+}
+
+/* Keep slight breathing room at very bottom */
+footer.footer {
+  padding-bottom: 10px !important;
+}
+
+/* ===============================================
+   BALANCED NEGATIVE SPACE BELOW COPYRIGHT
+   =============================================== */
+
+footer .copyright,
+.copyright-section,
+.copyright {
+  position: relative;
+  top: 5px;               /* thoda neeche push */
+  margin-bottom: -12px !important; /* subtle negative space below */
+  padding-bottom: 0;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Footer overall spacing */
+footer.footer {
+  margin-top: 0 !important;
+  padding-bottom: 8px !important; /* light breathing space */
+}
+
+/* Responsive tweak for smaller screens */
+@media (max-width: 768px) {
+  footer .copyright,
+  .copyright-section,
+  .copyright {
+    margin-bottom: -10px !important;
+    top: 4px;
+  }
+}

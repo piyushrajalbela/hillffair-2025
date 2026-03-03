@@ -1,0 +1,80 @@
+
+
+/* General Layout and Reset */
+.overflow-hidden {
+  overflow-x: hidden;
+}
+.overflow-x-hidden {
+  overflow-x: hidden;
+}
+
+.h-screen {
+  height: 100vh;
+}
+
+/* Slide Component Styles */
+.relative {
+  position: relative;
+}
+
+.flex {
+  display: flex;
+}
+
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+
+/* Phrase Component Styles */
+.px-5 {
+  padding-left: 1.25rem; /* 20px if 1rem = 16px */
+  padding-right: 1.25rem; /* 20px if 1rem = 16px */
+}
+
+.gap-5 {
+  gap: 1.25rem; /* 20px if 1rem = 16px */
+}
+
+.items-center {
+  align-items: center;
+}
+
+.text-\[7\.5vw\] {
+  font-size: 7.5vw;
+}
+
+.h-\[7\.5vw\] {
+  height: 7.5vw;
+}
+
+.aspect-\[4\/2\] {
+  aspect-ratio: 4 / 2;
+}
+
+.rounded-full {
+  border-radius: 9999px; /* A very large value to make it circular/oval */
+}
+
+/* The .overflow-hidden for the span is already defined above, but we'll repeat for clarity if it were scoped */
+.overflow-hidden {
+  overflow: hidden;
+}
+
+/* Utility classes for the main component's divs (h-[100vh]) */
+/* The class names in the main component are written with square brackets for arbitrary values in the provided code: 'h-[100vh]' */
+/* We'll use a specific class for these since they aren't standard utilities */
+.height-100vh {
+  height: 100vh;
+}
+
+/* ChettaVissto Font */
+@font-face {
+  font-family: 'ChettaVissto';
+  src: url('/chetta_vissto/ChettaVissto.woff2') format('woff2'),
+       url('/chetta_vissto/ChettaVissto.woff') format('woff'),
+       url('/chetta_vissto/ChettaVissto.ttf') format('truetype'),
+       url('/chetta_vissto/ChettaVissto.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

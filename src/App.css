@@ -1,0 +1,144 @@
+:root {
+  --bg: #012425;
+  --bg-alt: #0f1530;
+  --text: #e6e8ee;
+  --muted: #b9bed1;
+  --brand: #7c5cff;
+  --brand-2: #00d1b2;
+  --overlay: rgba(7, 10, 20, 0.6);
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  display: block;
+  margin: 0;
+  color: var(--text);
+  /* Use background image across non-hero pages with a lighter overlay */
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url('/bglayer.jpg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-color: #290307; /* fallback theme color if image fails */
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+#root {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  background: none !important;
+}
+
+.container { width: min(1100px, 92%); margin-inline: auto; font-size: 18px; }
+
+.menu-toggle {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  z-index: 2147483647; /* stay above any pinned content */
+  pointer-events: auto;
+}
+.menu-toggle .bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  transition: transform .3s ease, opacity .2s ease;
+}
+.menu-toggle .bar + .bar { width: 18px; }
+.menu-toggle .bar + .bar + .bar { width: 14px; }
+.menu-toggle.active .bar:nth-child(1) { transform: translateY(6px) rotate(45deg); width: 22px; }
+.menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+.menu-toggle.active .bar:nth-child(3) { transform: translateY(-6px) rotate(-45deg); width: 22px; }
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 280px;
+  background: linear-gradient(180deg, rgba(10,14,30,0.95), rgba(10,14,30,0.85));
+  border-right: 1px solid rgba(255,255,255,0.08);
+  transform: translateX(-100%);
+  transition: transform .35s ease;
+  z-index: 9000; /* below menu-toggle but above content */
+  padding: 80px 20px 24px;
+}
+.sidebar.show { transform: translateX(0); }
+
+.nav { display: flex; flex-direction: column; gap: 10px; }
+.nav-link {
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  transition: transform .15s ease, background .2s ease, border-color .2s ease;
+}
+.nav-link:hover { transform: translateX(4px); background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14); }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  backdrop-filter: blur(2px);
+  z-index: 8000; /* below sidebar and menu-toggle */
+}
+
+/* When nav is open, prevent pinned content from capturing clicks */
+.nav-open .pin-spacer,
+.nav-open .events-section {
+  pointer-events: none;
+}
+
+.hero {
+  min-height: 88vh;
+  display: grid;
+  place-items: center;
+  text-align: left;
+  padding: 0 0 120px;
+  background-image: none;
+  background-repeat: no-repeat, no-repeat;
+  background-position: 0% calc(100% + 80px), 100% calc(100% + 80px);
+  background-origin: border-box;
+  background-size: 350px auto, 350px auto;
+}
+.hero .container { padding: 80px 0 40px; }
+.hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0 0 12px; }
+.hero p { max-width: 60ch; color: var(--muted); margin: 0 0 22px; }
+.cta {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #0b1020;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+}
+
+.section { padding: 64px 0; background: transparent; }
+.section.alt { background: rgba(255,255,255,0.02); }
+.section h2 { margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2rem); }
+.section p { color: var(--muted); max-width: 70ch; }
+
+@media (max-width: 640px) {
+  .sidebar { width: 86%; max-width: 320px; }
+}
+
+/* Ensure GSAP pin spacers/content don't overlay the fixed nav button */
+.pin-spacer { z-index: 0 !important; }
